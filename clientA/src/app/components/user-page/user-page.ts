@@ -10,8 +10,8 @@ import { UserModel } from '../../Models/user.model';
 })
 export class UserPage implements OnInit {
   ngOnInit(): void {
-    const userId = JSON.parse(localStorage.getItem('user')!).userId;
-    this.userService.getMe(userId).subscribe((user) => {
+   
+    this.userService.getMe().subscribe((user) => {
       console.log(user);
       this.user = user;
     });
@@ -19,5 +19,5 @@ export class UserPage implements OnInit {
   private userService = inject(UserService);
   private userName = signal('');
   private email = signal('');
-  private user = new UserModel();
+   user = new UserModel();
 }

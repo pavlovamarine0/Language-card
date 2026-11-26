@@ -2,8 +2,10 @@ package com.maryna.LanguageCard.DTOs.Users;
 
 public class LoginResponseDto {
     private int userId;
-    public LoginResponseDto(int userId){
+    private String token;
+    public LoginResponseDto(int userId, String token){
         this.userId = userId;
+        this.token = token;
     }
     public int getUserId() {
         return userId;
@@ -11,5 +13,13 @@ public class LoginResponseDto {
 
     public void setUserId(int userId) {
         this.userId = userId;
+    }
+
+    public String getToken() {
+        return token;
+    }
+
+    public void setToken(String token) {
+        this.token = token;
     }
 }

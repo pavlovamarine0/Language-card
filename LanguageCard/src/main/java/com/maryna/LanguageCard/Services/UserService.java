@@ -8,7 +8,9 @@ import org.apache.coyote.BadRequestException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Base64;
 import java.util.List;
+import java.util.Random;
 
 @Service
 public class UserService {
@@ -32,7 +34,11 @@ public class UserService {
         if(!userModel.getPassword().equals(existingUser.getPassword())) {
             throw new BadRequestException("The wrong email or password!");
         };
-        return new LoginResponseDto(existingUser.getId());
+        Random random = new Random();
+        byte[] bytes = new byte[32];
+        random.nextBytes(bytes);
+        var token = Base64.getUrlEncoder().encodeToString(bytes);
+        return new LoginResponseDto(existingUser.getId(), token);
     }
     @Transactional
     public int update(UserModel userModel) throws BadRequestException{
