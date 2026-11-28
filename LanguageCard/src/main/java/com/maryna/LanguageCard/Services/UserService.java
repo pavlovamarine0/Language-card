@@ -15,8 +15,10 @@ import java.util.Random;
 @Service
 public class UserService {
     private final UserRepository _userRepository;
-    public UserService(UserRepository userRepository){
+    private final JWTService _jwt;
+    public UserService(UserRepository userRepository, JWTService jwt){
         _userRepository = userRepository;
+        _jwt = jwt;
     }
    @Transactional
     public void create(UserModel userModel) throws BadRequestException {
@@ -34,10 +36,12 @@ public class UserService {
         if(!userModel.getPassword().equals(existingUser.getPassword())) {
             throw new BadRequestException("The wrong email or password!");
         };
-        Random random = new Random();
+        /*Random random = new Random();
         byte[] bytes = new byte[32];
         random.nextBytes(bytes);
         var token = Base64.getUrlEncoder().encodeToString(bytes);
+        return new LoginResponseDto(existingUser.getId(), token);*/
+        var token = _jwt.create(existingUser.getId());
         return new LoginResponseDto(existingUser.getId(), token);
     }
     @Transactional
