@@ -59,6 +59,5 @@ public class JWTService {
         catch(ParseException | JOSEException j){
             throw new UnauthorizedException("The token is not valid!");
         }
-
     }
 }
