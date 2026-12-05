@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { UserModel } from '../Models/user.model';
 import { environment } from '../../environment/environment';
+import { LoginResponseModel } from '../Models/login-response-model';
 @Service()
 export class UserService {
   private readonly url = environment.apiUrl + 'users';
@@ -18,7 +19,7 @@ export class UserService {
     });
   }
   login(user: UserModel) {
-    return this._client.post<UserModel>(this.url + '/login', {
+    return this._client.post<LoginResponseModel>(this.url + '/login', {
       email: user.email,
       password: user.password,
     });

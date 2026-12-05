@@ -7,6 +7,8 @@ import com.maryna.LanguageCard.Services.JWTService;
 import com.maryna.LanguageCard.Services.UserService;
 import org.apache.coyote.BadRequestException;
 import org.springframework.http.HttpHeaders;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -42,12 +44,8 @@ public class UsersController {
     }
 
     @GetMapping("/me")
-    public UserModel getMe(@RequestHeader (value = HttpHeaders.AUTHORIZATION) String token)throws BadRequestException{
-       var userId = _jwtService.verify(token);
-        if(userId == 0){
-           throw new BadRequestException("The token is not valid!");
-       }
-        return _userService.getMe(userId);
+    public UserModel getMe(@AuthenticationPrincipal Jwt jwt)throws BadRequestException{
+        return _userService.getMe(Integer.parseInt(jwt.getSubject()));
     }
     @GetMapping("/{userId}/cards")
     public List<CardModel> getAllCards(int userId)throws BadRequestException{

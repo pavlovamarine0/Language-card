@@ -23,7 +23,7 @@ export class LoginPage implements OnInit {
 
   login() {
     this.userService.login(this.userLogin).subscribe((u) => {
-      localStorage.setItem('user', JSON.stringify(u));
+      localStorage.setItem('token', u.token);
       this.router.navigateByUrl('thema');
     });
   }
