@@ -1,0 +1,3 @@
+ALTER TABLE THEMES
+    ADD userId INT,
+    ADD CONSTRAINT fk_user_id FOREIGN KEY(userId) REFERENCES Users (id);

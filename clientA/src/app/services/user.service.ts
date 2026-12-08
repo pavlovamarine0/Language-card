@@ -27,7 +27,7 @@ export class UserService {
   getMe() {
     return this._client.get<UserModel>(`${this.url}/me`, {
       headers: {
-        Authorization: JSON.parse(localStorage.getItem('user')!).userId
+        Authorization: "Bearer " + localStorage.getItem('token')!
       },
     });
   }

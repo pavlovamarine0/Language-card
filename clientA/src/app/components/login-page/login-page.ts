@@ -16,7 +16,7 @@ export class LoginPage implements OnInit {
   userService = inject(UserService);
   router = inject(Router);
   ngOnInit(): void {
-    if (localStorage.getItem('user')) {
+    if (localStorage.getItem('token')) {
       this.router.navigateByUrl('thema');
     }
   }
