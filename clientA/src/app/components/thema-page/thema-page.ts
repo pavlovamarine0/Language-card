@@ -20,7 +20,7 @@ import { ThemaService } from '../../services/thema.service';
 import { RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { InputField } from '../../core/components/forms/input-field/input-field';
-
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-thema-page',
   standalone: true,
@@ -31,13 +31,14 @@ import { InputField } from '../../core/components/forms/input-field/input-field'
 export class ThemaPage implements OnInit {
   themaService = inject(ThemaService);
   themas = signal<ThemaModel[]>([]);
+  router = inject(Router);
   //thema = new ThemaModel();
   readonly form = inject(FormBuilder).nonNullable.group({
     id: [0],
     name: ['', [Validators.required, Validators.maxLength(50)]],
   });
   ngOnInit(): void {
-    this.themaService.getAll().subscribe((res) => {
+    this.themaService.getAllThemes().subscribe((res) => {
       this.themas.set(res);
     });
   }
@@ -55,6 +56,10 @@ export class ThemaPage implements OnInit {
       this.themas.update((list) => [...list, res]);
       this.form.reset();
     });
+  }
+  exit(){
+    localStorage.removeItem('token');
+    this.router.navigateByUrl('login');
   }
   pressDelete() {
     const id = this.form.controls.id.value;

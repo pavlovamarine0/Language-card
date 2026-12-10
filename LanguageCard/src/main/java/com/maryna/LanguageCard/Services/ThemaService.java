@@ -3,6 +3,7 @@ package com.maryna.LanguageCard.Services;
 import com.maryna.LanguageCard.Models.ThemaModel;
 import com.maryna.LanguageCard.Repositories.ThemaCardRepository;
 import com.maryna.LanguageCard.Repositories.ThemaRepository;
+import com.maryna.LanguageCard.Repositories.UserRepository;
 import org.apache.coyote.BadRequestException;
 import org.springframework.stereotype.Service;
 
@@ -11,13 +12,15 @@ import java.util.List;
 public class ThemaService {
     private final ThemaRepository _themaRepository;
     private  final ThemaCardRepository _themaCardRepository;
-    public ThemaService(ThemaRepository themaRepository, ThemaCardRepository themaCardRepository) {
+    private final UserRepository _userRepository;
+    public ThemaService(ThemaRepository themaRepository, ThemaCardRepository themaCardRepository, UserRepository userRepository) {
         _themaRepository = themaRepository;
         _themaCardRepository = themaCardRepository;
+        _userRepository = userRepository;
     }
-    public List<ThemaModel> getAll() {
+    /*public List<ThemaModel> getAll() {
         return _themaRepository.getAll();
-    }
+    }*/
 
     public ThemaModel getById(int id)throws BadRequestException {
         var thema = _themaRepository.getById(id);
@@ -26,9 +29,12 @@ public class ThemaService {
         }
         return thema.get();
     }
+    public List<ThemaModel> getAllThemes(int userId) throws BadRequestException{
+        return _themaRepository.getAllThemes(userId);
+    }
 
-    public ThemaModel create(String name) {
-        var thema = _themaRepository.create(name);
+    public ThemaModel create(String name, int userId) {
+        var thema = _themaRepository.create(name, userId);
         return thema;
     }
 

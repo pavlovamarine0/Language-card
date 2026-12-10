@@ -1,6 +1,9 @@
 package com.maryna.LanguageCard.Repositories;
 
+import com.maryna.LanguageCard.Controllers.ThemasController;
 import com.maryna.LanguageCard.Models.ThemaModel;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.stereotype.Service;
@@ -11,6 +14,7 @@ import java.util.Optional;
 @Service
 public class ThemaRepository {
     private final JdbcClient _jdbc;
+    private  static final Logger logger = LoggerFactory.getLogger(ThemasController.class);
     public ThemaRepository(JdbcClient jdbc){
         _jdbc = jdbc;
     }
@@ -22,8 +26,14 @@ public class ThemaRepository {
                 .single();
         return count == 1;
     }
-    public List<ThemaModel> getAll() {
+    /*public List<ThemaModel> getAll() {
         return _jdbc.sql("SELECT * FROM THEMES")
+                .query(ThemaModel.class)
+                .list();
+    }*/
+    public List<ThemaModel> getAllThemes(int userId) {
+        return _jdbc.sql("SELECT * FROM THEMES WHERE USERID = :userId")
+                .param("userId", userId)
                 .query(ThemaModel.class)
                 .list();
     }
@@ -33,15 +43,18 @@ public class ThemaRepository {
                 .query(ThemaModel.class)
                 .optional();
     }
-    public ThemaModel create(String name) {
+    public ThemaModel create(String name, int userId) {
         var keyHolder = new GeneratedKeyHolder();
-        _jdbc.sql("INSERT INTO THEMES(NAME) VALUES(:name) returning id")
+        logger.info("UserId: {}", userId);
+        _jdbc.sql("INSERT INTO THEMES(NAME, USERID) VALUES(:name, :userId) returning id")
                 .param("name",name)
+                .param("userId", userId)
                 .update(keyHolder);
         var id = ((Number)keyHolder.getKeys().get("id")).intValue();
         ThemaModel themaModel = new ThemaModel();
         themaModel.setId(id);
         themaModel.setName(name);
+        themaModel.setUserId(userId);
         return themaModel;
     }
     public ThemaModel update(ThemaModel themaModel){

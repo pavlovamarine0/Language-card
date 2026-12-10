@@ -3,6 +3,8 @@ package com.maryna.LanguageCard.Models;
 public class ThemaModel {
     int id;
     String name;
+    private int userId;
+
     public int getId(){
         return id;
     }
@@ -14,5 +16,13 @@ public class ThemaModel {
     }
     public void setName( String name){
         this.name = name;
+    }
+
+    public int getUserId() {
+        return userId;
+    }
+
+    public void setUserId(int userId) {
+        this.userId = userId;
     }
 }

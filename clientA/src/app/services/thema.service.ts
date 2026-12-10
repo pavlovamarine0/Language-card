@@ -10,9 +10,24 @@ export class ThemaService {
   getAll() {
     return this._client.get<ThemaModel[]>(this.url);
   }
+  getAllThemes() {
+    return this._client.get<ThemaModel[]>(this.url,
+      {
+      headers: {
+        Authorization: "Bearer " + localStorage.getItem('token')!
+      },
+    }
+    );
+  }
 
   create(thema: ThemaModel) {
-    return this._client.post<ThemaModel>(this.url, {name: thema.name});
+    return this._client.post<ThemaModel>(this.url, {name: thema.name},
+        {
+      headers: {
+        Authorization: "Bearer " + localStorage.getItem('token')!
+      },
+    }
+    );
   }
   delete(id: number) {
     return this._client.delete<void>(`${this.url}/${id}`);
