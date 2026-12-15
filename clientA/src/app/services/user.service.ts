@@ -3,6 +3,7 @@ import { inject, Service } from '@angular/core';
 import { UserModel } from '../Models/user.model';
 import { environment } from '../../environment/environment';
 import { LoginResponseModel } from '../Models/login-response-model';
+import { map } from 'rxjs';
 @Service()
 export class UserService {
   private readonly url = environment.apiUrl + 'users';
@@ -25,12 +26,9 @@ export class UserService {
     });
   }
   getMe() {
-    return this._client.get<UserModel>(`${this.url}/me`, {
-      headers: {
-        Authorization: "Bearer " + localStorage.getItem('token')!
-      },
-    });
+    return this._client.get<UserModel>(`${this.url}/me`)
   }
+ 
   update(user: UserModel) {
     return this._client.put<UserModel>(this.url, {
       userName: user.username,

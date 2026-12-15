@@ -16,9 +16,11 @@ import java.util.Random;
 public class UserService {
     private final UserRepository _userRepository;
     private final JWTService _jwt;
-    public UserService(UserRepository userRepository, JWTService jwt){
+    private final CurrentUserService _currentUserService;
+    public UserService(UserRepository userRepository, JWTService jwt, CurrentUserService currentUserService){
         _userRepository = userRepository;
         _jwt = jwt;
+        _currentUserService = currentUserService;
     }
    @Transactional
     public void create(UserModel userModel) throws BadRequestException {
@@ -66,7 +68,8 @@ public class UserService {
         }
         return _userRepository.getMe(userId);
     }
-    public List<CardModel> getAllCards(int userId) throws BadRequestException{
+    public List<CardModel> getAllCards() throws BadRequestException{
+        int userId = _currentUserService.getCurrentUserId();
         if(!_userRepository.exists(userId)){
             throw new BadRequestException("There is no such a user!");
         }

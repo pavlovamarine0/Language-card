@@ -27,9 +27,8 @@ public class ThemasController {
     }*/
 
     @GetMapping()
-    public List<ThemaModel> getAllThemas(@AuthenticationPrincipal Jwt jwt)throws BadRequestException {
-        logger.info("UserId: {}", jwt.getSubject());
-        return _themaService.getAllThemes(Integer.parseInt(jwt.getSubject()));
+    public List<ThemaModel> getAllThemas()throws BadRequestException {
+        return _themaService.getAllThemes();
     }
 
     @GetMapping("/{id}")
@@ -38,8 +37,8 @@ public class ThemasController {
     }
 
     @PostMapping()
-    public ThemaModel createThema(@RequestBody ThemaModel themaModel) {
-        return _themaService.create(themaModel.getName(), themaModel.getUserId());
+    public ThemaModel createThema(@RequestBody ThemaModel themaModel, @AuthenticationPrincipal Jwt jwt) {
+        return _themaService.create(themaModel.getName(), Integer.parseInt(jwt.getSubject()));
     }
 
     @PutMapping()

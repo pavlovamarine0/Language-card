@@ -15,14 +15,14 @@ public class CardService {
     private final ThemaRepository _themaRepository;
     private final ThemaCardRepository _themaCardRepository;
     private final CardSentanceRepository _cardSentanceRepository;
-    private final SentanceRepository _sentenceRepository;
+    private final CurrentUserService _currentUserService;
     public CardService(CardRepository cardRepository, ThemaRepository themaRepository, ThemaCardRepository themaCard,
-                       CardSentanceRepository cardSentanceRepository, SentanceRepository sentenceRepository) {
+                       CardSentanceRepository cardSentanceRepository, CurrentUserService currentUserService) {
         _cardRepository = cardRepository;
         _themaRepository = themaRepository;
         _themaCardRepository = themaCard;
         _cardSentanceRepository = cardSentanceRepository;
-        _sentenceRepository = sentenceRepository;
+        _currentUserService = currentUserService;
     }
 
     public List<CardModel> getAll(int themaId) {

@@ -3,6 +3,7 @@ package com.maryna.LanguageCard.Controllers;
 import com.maryna.LanguageCard.Models.CardModel;
 import com.maryna.LanguageCard.DTOs.Users.LoginResponseDto;
 import com.maryna.LanguageCard.Models.UserModel;
+import com.maryna.LanguageCard.Services.CurrentUserService;
 import com.maryna.LanguageCard.Services.JWTService;
 import com.maryna.LanguageCard.Services.UserService;
 import org.apache.coyote.BadRequestException;
@@ -18,9 +19,11 @@ import java.util.List;
 public class UsersController {
     private final UserService _userService;
     private  final JWTService _jwtService;
-    public UsersController(UserService userService, JWTService jwtService){
+    private final CurrentUserService _currentUserService;
+    public UsersController(UserService userService, JWTService jwtService, CurrentUserService currentUserService){
         _userService = userService;
         _jwtService = jwtService;
+        _currentUserService = currentUserService;
     }
     @PostMapping("/register")
     public void createUser(@RequestBody UserModel userModel) throws BadRequestException{
@@ -34,10 +37,10 @@ public class UsersController {
     public int updateUser(@RequestBody UserModel userModel) throws BadRequestException{
         return _userService.update(userModel);
     }
-    @DeleteMapping("/{id}")
+    /*@DeleteMapping("/{id}")
     public void deleteUser(int id) throws BadRequestException{
         _userService.delete(id);
-    }
+    }*/
     @GetMapping()
     public List<UserModel> getUsers() {
         return _userService.getAll();
@@ -47,9 +50,9 @@ public class UsersController {
     public UserModel getMe(@AuthenticationPrincipal Jwt jwt)throws BadRequestException{
         return _userService.getMe(Integer.parseInt(jwt.getSubject()));
     }
-    @GetMapping("/{userId}/cards")
-    public List<CardModel> getAllCards(int userId)throws BadRequestException{
-        return _userService.getAllCards(userId);
+    @GetMapping("/cards")
+    public List<CardModel> getAllCards()throws BadRequestException{
+        return _userService.getAllCards();
     }
 
 }

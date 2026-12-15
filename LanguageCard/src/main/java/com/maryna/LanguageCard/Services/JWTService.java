@@ -17,6 +17,7 @@ import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
 import org.springframework.stereotype.Service;
 
+import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.sql.Date;
 import java.text.ParseException;
@@ -27,9 +28,11 @@ import java.time.Instant;
 public class JWTService {
     private final JwtEncoder _jwtEncoder;
     private final Duration _lifeTime;
-    public JWTService(@Value("${jwt.lifetime}")Duration lifeTime, JwtEncoder jwtEncoder){
+    private final SecretKey _secret;
+    public JWTService(@Value("${jwt.lifetime}")Duration lifeTime, JwtEncoder jwtEncoder, @Value("${jwt.secret}")SecretKey secretKey){
         _jwtEncoder = jwtEncoder;
         _lifeTime = lifeTime;
+        _secret = secretKey;
     }
     public String create(int userId){
         var now = Instant.now();
@@ -43,10 +46,11 @@ public class JWTService {
         var token = _jwtEncoder.encode(JwtEncoderParameters.from(header, claims)).getTokenValue();
         return token;
     }
-   /* public int verify(String token){
+
+   public int verify(String token){
         try{
             var jwt = SignedJWT.parse(token);
-            if(!JWSAlgorithm.HS256.equals(jwt.getHeader().getAlgorithm()) || !jwt.verify(new MACVerifier(_secret.getBytes(StandardCharsets.UTF_8)))){
+            if(!JWSAlgorithm.HS256.equals(jwt.getHeader().getAlgorithm()) || !jwt.verify(new MACVerifier(_secret.getEncoded()))){
                 throw new UnauthorizedException("The token is not valid!");
             }
             var claims = jwt.getJWTClaimsSet();
@@ -59,5 +63,5 @@ public class JWTService {
         catch(ParseException | JOSEException j){
             throw new UnauthorizedException("The token is not valid!");
         }
-    }*/
+    }
 }
