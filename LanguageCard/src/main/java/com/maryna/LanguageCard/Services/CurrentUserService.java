@@ -1,20 +1,24 @@
 package com.maryna.LanguageCard.Services;
 
-import com.nimbusds.jwt.JWT;
+import com.maryna.LanguageCard.Exceptions.UnauthorizedException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class CurrentUserService {
-    private Jwt findToken(){
+    private Optional<Jwt> findToken(){
         var authentication = SecurityContextHolder.getContext().getAuthentication();
         return authentication != null && authentication.getPrincipal() instanceof Jwt jwt
-                ? jwt
-                : null;
+                ? Optional.of(jwt)
+                : Optional.empty();
     }
-    public int getCurrentUserId(){
-        var jwt = findToken();
-        return jwt != null ? Integer.parseInt(jwt.getSubject()) : 0;
+    public Jwt getToken(){
+        return findToken().orElseThrow(()->new UnauthorizedException("Your are not signed in!"));
+    }
+    public int getUserId(){
+        return  Integer.parseInt(getToken().getSubject());
     }
 }

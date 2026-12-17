@@ -1,0 +1,15 @@
+<div class="row">
+  <div class="col text-start">
+    <h1>LanguageCards</h1>
+  </div>
+  <div class="col text-end mt-2">
+    @if (signedIn()) {
+      <button routerLink="/user" class="user-page">My profile</button>
+      <button routerLink="/card" class="new-card">New card</button>
+      <button routerLink="/cards" [queryParams]="{ thema: 'without' }" class="new-card">
+        All cards without themes
+      </button>
+      <button (click)="exit()">Exit</button>
+    }
+  </div>
+</div>

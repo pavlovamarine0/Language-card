@@ -12,12 +12,10 @@ import java.util.List;
 @Service
 public class SentenceService {
     private final SentanceRepository _sentanceRepository;
-    private final CardRepository _cardRepository;
     private final CardSentanceRepository _cardSentanceRepository;
-    public SentenceService(SentanceRepository sentenceCreate, CardRepository cardRepository, CardSentanceRepository
+    public SentenceService(SentanceRepository sentenceCreate, CardSentanceRepository
                            cardSentanceRepository) {
         _sentanceRepository = sentenceCreate;
-        _cardRepository = cardRepository;
         _cardSentanceRepository = cardSentanceRepository;
     }
 

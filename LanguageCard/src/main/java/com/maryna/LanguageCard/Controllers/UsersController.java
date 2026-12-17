@@ -18,12 +18,9 @@ import java.util.List;
 @RequestMapping("/api/users")
 public class UsersController {
     private final UserService _userService;
-    private  final JWTService _jwtService;
-    private final CurrentUserService _currentUserService;
-    public UsersController(UserService userService, JWTService jwtService, CurrentUserService currentUserService){
+
+    public UsersController(UserService userService){
         _userService = userService;
-        _jwtService = jwtService;
-        _currentUserService = currentUserService;
     }
     @PostMapping("/register")
     public void createUser(@RequestBody UserModel userModel) throws BadRequestException{
@@ -47,8 +44,8 @@ public class UsersController {
     }
 
     @GetMapping("/me")
-    public UserModel getMe(@AuthenticationPrincipal Jwt jwt)throws BadRequestException{
-        return _userService.getMe(Integer.parseInt(jwt.getSubject()));
+    public UserModel getMe()throws BadRequestException{
+        return _userService.getMe();
     }
     @GetMapping("/cards")
     public List<CardModel> getAllCards()throws BadRequestException{

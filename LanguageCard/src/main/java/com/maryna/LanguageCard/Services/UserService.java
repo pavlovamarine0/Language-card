@@ -8,9 +8,7 @@ import org.apache.coyote.BadRequestException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Base64;
 import java.util.List;
-import java.util.Random;
 
 @Service
 public class UserService {
@@ -53,23 +51,25 @@ public class UserService {
         }
         return _userRepository.update(userModel);
     }
-    public void delete(int id) throws BadRequestException{
-        if(!_userRepository.exists(id)){
+    public void delete() throws BadRequestException{
+        int userId = _currentUserService.getUserId();
+        if(!_userRepository.exists(userId)){
             throw new BadRequestException("There is no such a user!");
         }
-        _userRepository.delete(id);
+        _userRepository.delete(userId);
     }
     public List<UserModel> getAll(){
         return _userRepository.getAll();
     }
-    public UserModel getMe(int userId) throws BadRequestException{
+    public UserModel getMe() throws BadRequestException{
+        int userId = _currentUserService.getUserId();
         if(!_userRepository.exists(userId)){
             throw new BadRequestException("There is no such a user!");
         }
         return _userRepository.getMe(userId);
     }
     public List<CardModel> getAllCards() throws BadRequestException{
-        int userId = _currentUserService.getCurrentUserId();
+        int userId = _currentUserService.getUserId();
         if(!_userRepository.exists(userId)){
             throw new BadRequestException("There is no such a user!");
         }

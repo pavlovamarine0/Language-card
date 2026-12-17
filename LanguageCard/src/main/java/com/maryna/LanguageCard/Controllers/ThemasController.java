@@ -37,8 +37,8 @@ public class ThemasController {
     }
 
     @PostMapping()
-    public ThemaModel createThema(@RequestBody ThemaModel themaModel, @AuthenticationPrincipal Jwt jwt) {
-        return _themaService.create(themaModel.getName(), Integer.parseInt(jwt.getSubject()));
+    public ThemaModel createThema(@RequestBody ThemaModel themaModel) {
+        return _themaService.create(themaModel.getName());
     }
 
     @PutMapping()

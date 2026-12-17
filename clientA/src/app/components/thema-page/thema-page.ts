@@ -57,10 +57,6 @@ export class ThemaPage implements OnInit {
       this.form.reset();
     });
   }
-  exit(){
-    localStorage.removeItem('token');
-    this.router.navigateByUrl('login');
-  }
   pressDelete() {
     const id = this.form.controls.id.value;
     this.themaService

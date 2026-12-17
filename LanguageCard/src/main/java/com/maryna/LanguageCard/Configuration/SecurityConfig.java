@@ -32,10 +32,6 @@ import java.util.List;
 
 @Configuration
 public class SecurityConfig {
-    private final JwtAuthenticationFilter _jwtAuthFilter;
-    public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter){
-        _jwtAuthFilter = jwtAuthenticationFilter;
-    }
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity, AuthenticationEntryPoint entryPoint){
         return httpSecurity
@@ -47,10 +43,10 @@ public class SecurityConfig {
                         .requestMatchers("/api/users/login", "/api/users/register").permitAll()
                         //.requestMatchers("/api/users/me").authenticated()
                         .anyRequest().authenticated())
-                .addFilterBefore(_jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
-                /*.oauth2ResourceServer(server -> server
+                //.addFilterBefore(_jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
+                .oauth2ResourceServer(server -> server
                         .jwt(Customizer.withDefaults())
-                        .authenticationEntryPoint(entryPoint))*/
+                        .authenticationEntryPoint(entryPoint))
                 .exceptionHandling(e -> e
                         .authenticationEntryPoint(entryPoint))
                 .build();
@@ -66,7 +62,7 @@ public class SecurityConfig {
             resolver.resolveException(request, response, null, new UnauthorizedException(message));
         });
     } // 401 error
-    /*@Bean
+    @Bean
     public JwtDecoder jwtDecoder(SecretKey jwtKey){
         return NimbusJwtDecoder.withSecretKey(jwtKey)
                 .macAlgorithm(MacAlgorithm.HS256)
@@ -79,7 +75,7 @@ public class SecurityConfig {
     @Bean
     public SecretKey jwtKey(@Value("${jwt.secret}") String secret){
         return new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), MacAlgorithm.HS256.getName());
-    }*/
+    }
     @Bean
     public CorsConfigurationSource corsConfigurationSource(){
         var cors = new CorsConfiguration();

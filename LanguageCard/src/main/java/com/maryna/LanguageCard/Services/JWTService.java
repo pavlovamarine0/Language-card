@@ -28,11 +28,9 @@ import java.time.Instant;
 public class JWTService {
     private final JwtEncoder _jwtEncoder;
     private final Duration _lifeTime;
-    private final SecretKey _secret;
-    public JWTService(@Value("${jwt.lifetime}")Duration lifeTime, JwtEncoder jwtEncoder, @Value("${jwt.secret}")SecretKey secretKey){
+    public JWTService(@Value("${jwt.lifetime}")Duration lifeTime, JwtEncoder jwtEncoder){
         _jwtEncoder = jwtEncoder;
         _lifeTime = lifeTime;
-        _secret = secretKey;
     }
     public String create(int userId){
         var now = Instant.now();
@@ -47,7 +45,7 @@ public class JWTService {
         return token;
     }
 
-   public int verify(String token){
+  /* public int verify(String token){
         try{
             var jwt = SignedJWT.parse(token);
             if(!JWSAlgorithm.HS256.equals(jwt.getHeader().getAlgorithm()) || !jwt.verify(new MACVerifier(_secret.getEncoded()))){
@@ -63,5 +61,5 @@ public class JWTService {
         catch(ParseException | JOSEException j){
             throw new UnauthorizedException("The token is not valid!");
         }
-    }
+    }*/
 }

@@ -14,14 +14,14 @@ import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
 
-@Component
+/*@Component
 public class JwtConfig {
-    /*@Bean
+    @Bean
     public JwtDecoder jwtDecoder(SecretKey jwtKey){
         return NimbusJwtDecoder.withSecretKey(jwtKey)
                 .macAlgorithm(MacAlgorithm.HS256)
                 .build();
-    }*/
+    }
     @Bean
     public JwtEncoder jwtEncoder(SecretKey jwtKey){
         return new NimbusJwtEncoder(new ImmutableSecret<>(jwtKey));
@@ -30,4 +30,4 @@ public class JwtConfig {
     public SecretKey jwtKey(@Value("${jwt.secret}") String secret){
         return new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), MacAlgorithm.HS256.getName());
     }
-}
+}*/

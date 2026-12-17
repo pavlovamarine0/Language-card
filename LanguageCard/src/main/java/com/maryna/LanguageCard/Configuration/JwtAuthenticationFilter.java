@@ -13,7 +13,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 import java.util.Collections;
 
-@Component
+/*@Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final JWTService _jwtService;
     public JwtAuthenticationFilter(JWTService jwt){
@@ -30,4 +30,4 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
         filterChain.doFilter(request, response);
     }
-}
+}*/

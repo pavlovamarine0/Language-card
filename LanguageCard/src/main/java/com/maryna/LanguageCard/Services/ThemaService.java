@@ -37,11 +37,12 @@ public class ThemaService {
         return thema.get();
     }
     public List<ThemaModel> getAllThemes() throws BadRequestException{
-        int userId = _currentUserService.getCurrentUserId();
+        int userId = _currentUserService.getUserId();
         return _themaRepository.getAllThemes(userId);
     }
 
-    public ThemaModel create(String name, int userId) {
+    public ThemaModel create(String name) {
+        int userId = _currentUserService.getUserId();
         logger.info("UserId: {}", userId);
         var thema = _themaRepository.create(name, userId);
         return thema;
