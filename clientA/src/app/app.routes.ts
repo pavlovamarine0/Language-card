@@ -4,8 +4,9 @@ import { CardPage } from './components/card-page/card-page';
 import { Counter } from './counter/counter';
 import { NewCardPage } from './components/new-card-page/new-card-page';
 import { UserPage } from './components/user-page/user-page';
-import { LoginPage } from './components/login-page/login-page';
+import { LoginPage } from './features/auth/components/login-page/login-page';
 import { RegisterPage } from './components/register-page/register-page';
+import { authGuard } from './guards/auth-guard';
 
 export const routes: Routes = [
   {
@@ -14,24 +15,31 @@ export const routes: Routes = [
     pathMatch: 'full',
   },
   {
-    path: 'thema',
-    component: ThemaPage,
-  },
-  {
-    path: 'cards',
-    component: CardPage,
-  },
-  {
-    path: 'card',
-    component: NewCardPage,
-  },
-  {
-    path: 'card/:id',
-    component: NewCardPage,
-  },
-  {
-    path: 'user',
-    component: UserPage,
+    path: '',
+    canActivate: [authGuard],
+    runGuardsAndResolvers: 'always',
+    children: [
+      {
+        path: 'thema',
+        component: ThemaPage,
+      },
+      {
+        path: 'cards',
+        component: CardPage,
+      },
+      {
+        path: 'card',
+        component: NewCardPage,
+      },
+      {
+        path: 'card/:id',
+        component: NewCardPage,
+      },
+      {
+        path: 'user',
+        component: UserPage,
+      },
+    ],
   },
   {
     path: 'login',
